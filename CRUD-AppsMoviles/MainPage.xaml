@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="CRUD_AppsMoviles.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,20" Spacing="12">
+
+            <Label Text="CRUD - Productos - Ipiales Juan" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" SemanticProperties.HeadingLevel="Level1"/>
+
+            <BoxView HeightRequest="1" Color="LightGray"/>
+
+            <Label Text="Id:" FontAttributes="Bold"/>
+            <Entry x:Name="txtId" Placeholder="Id (para Leer, Actualizar o Borrar)" Keyboard="Numeric"/>
+
+            <Label Text="Producto:" FontAttributes="Bold"/>
+            <Entry x:Name="txtProducto" Placeholder="Nombre del producto"/>
+
+            <Label Text="Cantidad:" FontAttributes="Bold"/>
+            <Entry x:Name="txtCantidad" Placeholder="Cantidad vendida" Keyboard="Numeric" TextChanged="OnSoloNumerosEnteros"/>
+
+            <Label Text="Precio Unitario:" FontAttributes="Bold"/>
+            <Entry x:Name="txtPrecioUnitario" Placeholder="Precio por unidad" Keyboard="Numeric" TextChanged="OnSoloNumerosDecimales"/>
+
+            <Label Text="Fecha:" FontAttributes="Bold"/>
+            <DatePicker x:Name="dpFecha" Format="yyyy-MM-dd"/>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10" Margin="0,10,0,0">
+                <Button x:Name="btnCrear" Text="Crear" Clicked="OnCrearClicked" Grid.Row="0" Grid.Column="0"/>
+
+                <Button x:Name="btnLeer" Text="Leer" Clicked="OnLeerClicked" Grid.Row="0" Grid.Column="1"/>
+
+                <Button x:Name="btnActualizar" Text="Actualizar" Clicked="OnActualizarClicked" Grid.Row="1" Grid.Column="0"/>
+
+                <Button x:Name="btnBorrar" Text="Borrar" Clicked="OnBorrarClicked" Grid.Row="1" Grid.Column="1"/>
+            </Grid>
+
+            <Button x:Name="btnLimpiar" Text="Limpiar Campos" Clicked="OnLimpiarClicked" HorizontalOptions="Fill"/>
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,5"/>
+
+            <Label Text="Registros:" FontAttributes="Bold" FontSize="16"/>
+
+            <Grid ColumnDefinitions="40,*,50,70,70,90" Padding="5" BackgroundColor="#333333">
+                <Label Text="Id" FontAttributes="Bold" FontSize="12" Grid.Column="0"/>
+                <Label Text="Producto" FontAttributes="Bold" FontSize="12" Grid.Column="1"/>
+                <Label Text="Cant." FontAttributes="Bold" FontSize="12" Grid.Column="2"/>
+                <Label Text="P.Unit" FontAttributes="Bold" FontSize="12" Grid.Column="3"/>
+                <Label Text="Total" FontAttributes="Bold" FontSize="12" Grid.Column="4"/>
+                <Label Text="Fecha" FontAttributes="Bold" FontSize="12" Grid.Column="5"/>
+            </Grid>
+
+            <VerticalStackLayout x:Name="tablaVentas" Spacing="0"/>
+
+            <Label x:Name="lblSinDatos" Text="No hay ventas registradas." HorizontalOptions="Center" TextColor="Gray" FontAttributes="Italic"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
